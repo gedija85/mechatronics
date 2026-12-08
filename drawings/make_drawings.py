@@ -51,7 +51,7 @@ def header(n,title,sub):
  text(620,61,'NOT FOR FABRICATION / LOAD CERTIFICATION',9,ORANGE,True)
  text(620,44,'Baseline: 8.40 kg | Dimensions govern; do not scale from screen.',8)
  text(W-39,59,f'MECH-WCR-{n:02d}',11,bold=True,align='right')
- text(W-39,42,f'SHEET {n} OF 3  |  REV A',8,align='right')
+ text(W-39,42,f'SHEET {n} OF 6  |  REV B',8,align='right')
 def label(x,y,title,sub=''):
  text(x,y,title,10,bold=True);text(x,y-14,sub,8,GREY)
 def note(x,y,title,rows,width=330):
@@ -174,5 +174,124 @@ rows=[
 '04  Depth, overall pane fit, blower flow/leakage, friction, bearing mounts and frame/rail packaging require verification.'
 ]
 for i,t in enumerate(rows):text(73,200-i*19,t,8.6)
+c.showPage()
+# Additional component-level dimension sheets.
+header(4,'04 / MODULE DIMENSION CHAINS & DEPTH SECTION','Dimensioned details from Tables 1A-1D and Sections 4 and 9. Geometry without a report dimension remains TBD.')
+label(75,736,'A / CHAMBER, SEAL AND FOOTPRINT','Plan / scale 1:3.54 | X horizontal, Y vertical')
+x=100;y=370;s=.8
+top_module(x,y,s)
+dh(x,x+357*s,704,y+367*s,'357 = 25 + 307 + 25')
+dh(x+25*s,x+332*s,680,y+337*s,'307 = 15 + 277 + 15')
+dh(x+40*s,x+317*s,348,y+45*s,'277 effective suction length')
+dv(y,y+367*s,66,x,'367 = 20 + 10 + 307 + 10 + 20')
+dv(y+30*s,y+337*s,414,x+332*s,'307 outer chamber')
+dv(y+45*s,y+322*s,445,x+317*s,'277 effective suction width')
+leader(x+32*s,y+130*s,470,478,'15 seal border')
+leader(x+10*s,y+210*s,470,540,'25 wiping strip')
+dh(x,x+25*s,324,y,'25')
+text(75,292,'Wheel offsets along X and axle locations: TBD; shown locations are illustrative.',8,ORANGE)
+label(680,736,'B / REPORTED DEPTH STACK','Exploded 1-D section / scale 1:1.89 | Not a resolved physical section')
+x=720;y=370;s=1.5
+layers=[(20,'20 mullion height / datum allowance'),(4,'4 chamber wall'),(8,'8 seal compression'),(70,'70 actuator retracted'),(3,'3 shell')]
+cur=y
+for i,(h,t) in enumerate(layers):
+ rect(x,cur,110,h*s,LIGHT if i%2==0 else white)
+ mid=cur+h*s/2
+ line(x+110,mid,875,mid,BLUE,.5)
+ text(885,400+i*37,t,8,BLUE)
+ line(875,mid,881,403+i*37,BLUE,.5)
+ cur+=h*s
+dv(y,cur,690,x,'105 report sum / unresolved assembly')
+line(705,y,845,y,BLUE,1);text(720,y-16,'GLASS DATUM',8,BLUE)
+text(680,332,'12 wheel standoff is specified separately; datum/interface TBD.',8)
+note(75,255,'C / CLEARANCE CHAIN ACROSS Y',[
+ '20 wheel width + 10 clearance + 307 chamber + 10 clearance + 20 wheel = 367.',
+ 'X chain: 25 wiping strip + 307 chamber + 25 wiping strip = 357.',
+ 'Chamber: 15 seal border + 277 internal + 15 seal border = 307 in X and Y.',
+ 'Chamber wall thickness: 4. Shell thickness: 3. Units: mm.'
+],555)
+note(680,290,'D / LIFT JOINT DIMENSIONS',[
+ 'Obstacle protrusion 20 + lift clearance 20 = 40 travel required.',
+ 'Selected actuator stroke: 50 (10 travel margin).',
+ 'Retracted length: 70 stated; full extension: 120 nominal sum.',
+ 'Mounting eye centres, rod diameter and body section: TBD.',
+ 'Guide rod diameter, spacing and bushing lengths: TBD.',
+ 'Centre actuator: 120 N; end actuators: 75-100 N.'
+],450)
+c.showPage()
+header(5,'05 / FRAME, WHEEL, PINION & HOLDER DIMENSIONS','Component detail sheet. Standard-part interface dimensions are not inferred from catalogue names.')
+label(75,736,'E / MAIN FRAME CROSS-SECTION','Scale 1:0.71 | Al 6061-T6')
+x=120;y=460;s=4
+rect(x,y,50*s,50*s,LIGHT);rect(x+4*s,y+4*s,42*s,42*s,white)
+dh(x,x+50*s,696,y+50*s,'50')
+dv(y,y+50*s,85,x,'50')
+dh(x+4*s,x+46*s,435,y+4*s,'42 clear = 50 - 2(4)')
+leader(x+2*s,y+25*s,357,586,'4 wall')
+text(75,410,'Length 1818 | Corner radii, end holes and rail fasteners: TBD.',9)
+label(640,736,'F / WHEEL FRONT & AXIAL VIEWS','Scale 1:1.42 | 6 wheels / nominal diameter 60')
+wx=740;wy=563;r=60
+circle(wx,wy,r,LIGHT);circle(wx,wy,9,white)
+dh(wx-r,wx+r,661,wy,'60 diameter / radius 30')
+rect(935,wy-r,40,120,LIGHT)
+dh(935,975,461,wy-r,'20 width')
+leader(wx,wy,820,530,'Bore / hub / axle: TBD')
+text(640,410,'10 wheel-to-chamber clearance each side | 12 standoff: interface TBD.',9)
+label(75,365,'G / PINION AXIAL SECTION','Schematic | Steel, module 2, 20 teeth, 20-degree pressure angle')
+rect(110,183,160,110,LIGHT)
+line(85,238,300,238,GREY,.5,[5,3])
+dh(110,270,321,293,'10 face width')
+dv(183,293,82,110,'40 pitch diameter (reference)')
+leader(260,250,325,270,'Bore, keyway and hub: TBD')
+text(75,148,'Pitch diameter = 2 x 20 = 40; rack length, pitch-line mounting height and fixings: TBD.',8)
+label(640,365,'H / HOLDER SHAFT & BEARING PAIR','Schematic axial section | SS304 shaft and 2 x 6002-2RS')
+rect(675,218,390,30,LIGHT)
+for xx in (745,920):
+ rect(xx-15,194,30,78,white)
+ line(xx,180,xx,292,BLUE,.4,[4,3])
+dh(745,920,309,272,'35 bearing centre spacing')
+dv(218,248,1091,1065,'15 shaft diameter')
+leader(745,265,795,333,'6002-2RS pair; 15 bore')
+text(640,164,'Bearing OD/width, housing fits, shoulders, retainers and shaft length: TBD.',8)
+text(640,147,'Schematic views use independent horizontal/vertical scales where noted.',8,GREY)
+c.showPage()
+header(6,'06 / CROSSING GEOMETRY & DIMENSION REGISTER','Report baseline only. Exact manufacturing drawings require a resolved assembly CAD model and selected supplier parts.')
+label(70,736,'J / MULLION CROSSING - X DIRECTION','Dimension-chain diagram / scale 1:2.83 | Chamber travel shown; support frame omitted')
+x=95;y=536
+rect(x,y,307,65,LIGHT);rect(x+412,y,307,65,LIGHT)
+rect(x+327,y-25,65,125,HexColor('#f1dfcf'))
+text(x+153,y+27,'CHAMBER / BEFORE',9,bold=True,align='center')
+text(x+565,y+27,'CHAMBER / AFTER',9,bold=True,align='center')
+dh(x,x+307,651,y+65,'307 outer chamber length')
+dh(x+327,x+392,677,y+100,'65 frame sightline')
+dh(x,x+412,703,y+65,'412 stroke = 307 + 20 + 65 + 20')
+dh(x+307,x+327,503,y,'20');dh(x+392,x+412,503,y,'20')
+label(870,736,'K / Z CLEARANCE','Diagram / not to scale')
+line(881,545,1115,545,BLUE)
+rect(950,545,65,36,HexColor('#f1dfcf'))
+line(900,617,1100,617,INK,1.5)
+dv(545,581,925,950,'20 frame');dv(581,617,1130,1100,'20 clear')
+text(870,511,'Required lift 40; selected stroke 50.',9,BLUE)
+# dimension register table
+cols=[65,370,655,1125]
+rows=[
+ ('DIMENSION / FEATURE','REPORT VALUE (mm)','BASIS / STATUS'),
+ ('Module footprint / depth','357 x 367 / 105','Sections 4.3-4.4; depth not assembly-closed'),
+ ('Chamber inner / outer / seal border','277 square / 307 square / 15','Section 4.3; identical footprints'),
+ ('Frame / section / reach','1818 / 50 x 50 x 4 / 809','Sections 5-6; fixed frame does not retract'),
+ ('Parked gap / centre spacing / span','40 / 397 / 1151','Section 5; span excludes protruding frame'),
+ ('Rack travel / end-stop allowance','412 / 100','Section 5; rack fastener locations TBD'),
+ ('Wheel diameter / width / clearance','60 / 20 / 10','Table 1C; axle positions TBD'),
+ ('Pinion module / teeth / pitch dia. / face','2 / 20 teeth / 40 / 10','Table 1C; bore and mounting TBD'),
+ ('Shaft dia. / bearing centre spacing','15 / 35','Section 10; housing and shaft length TBD'),
+ ('Actuator required / selected stroke','40 / 50','Section 9; supplier envelope unverified'),
+ ('Wall / shell / compressed seal / standoff','4 / 3 / 8 / 12','Table 1D; interface datums need CAD'),
+ ('Mounting holes / rods / motor & pod sizes','TBD - NOT GIVEN','No manufacturing dimensions supplied'),
+]
+top=461;rh=24
+for i,row in enumerate(rows):
+ yy=top-(i+1)*rh
+ rect(cols[0],yy,cols[-1]-cols[0],rh,LIGHT if i%2==0 else white,col=GREY,lw=.3)
+ for j,t in enumerate(row):text(cols[j]+8,yy+8,t,8,bold=(i==0))
+text(70,135,'No invented manufacturing dimensions: TBD means the document does not define the dimension or its datum.',9,ORANGE,True)
 c.showPage();c.save()
 print(OUT)
